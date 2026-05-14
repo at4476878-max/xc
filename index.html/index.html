@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be Mine Again ❤️</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    font-family:sans-serif;
+}
+
+/* FLOATING HEARTS BACKGROUND */
+
+.bg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+.bg span{
+    position:absolute;
+    bottom:-50px;
+    color:red;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0);
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+/* TOP TEXT */
+
+.text{
+    position:absolute;
+    top:10%;
+    color:white;
+    font-size:28px;
+    text-align:center;
+    text-shadow:0 0 15px red;
+    z-index:5;
+}
+
+/* HEART IMAGE */
+
+.heart{
+    width:340px;
+    height:340px;
+    animation:beat 1.2s infinite;
+    filter:drop-shadow(0 0 35px red);
+    z-index:2;
+}
+
+.heart img{
+
+    width:100%;
+    height:100%;
+    object-fit:cover;
+
+    clip-path:path("M170 300 C 40 220, 0 160, 0 100 C 0 40, 60 0, 120 40 C 150 60, 170 90, 170 90 C 170 90, 190 60, 220 40 C 280 0, 340 40, 340 100 C 340 160, 300 220, 170 300 Z");
+}
+
+/* HEART MOVEMENT */
+
+@keyframes beat{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.08);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}
+
+/* BUTTONS */
+
+.buttons{
+    position:absolute;
+    bottom:40px;
+    display:flex;
+    gap:20px;
+    z-index:10;
+}
+
+#yes,
+#no{
+
+    padding:12px 28px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    color:white;
+    transition:0.3s;
+    box-shadow:0 0 20px red;
+}
+
+/* YES BUTTON */
+
+#yes{
+    background:linear-gradient(red,darkred);
+}
+
+/* NO BUTTON */
+
+#no{
+    background:#222;
+}
+
+/* HOVER EFFECT */
+
+#yes:hover,
+#no:hover{
+    transform:scale(1.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" autoplay>
+    <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<!-- FLOATING HEARTS -->
+<div class="bg" id="bg"></div>
+
+<!-- TEXT -->
+<div class="text">
+    Will You Be Mine Again? ❤️
+</div>
+
+<!-- HEART IMAGE -->
+<div class="heart">
+    <img src="your-image.jpg">
+</div>
+
+<!-- BUTTONS -->
+<div class="buttons">
+
+    <button id="yes">
+        YES ❤️
+    </button>
+
+    <button id="no">
+        NO 💔
+    </button>
+
+</div>
+
+<script>
+
+/* START MUSIC AFTER FIRST TOUCH IF BROWSER BLOCKS AUTOPLAY */
+
+document.body.addEventListener("click", function () {
+
+    document.getElementById("music").play();
+
+}, { once:true });
+
+/* FLOATING HEARTS */
+
+const bg = document.getElementById("bg");
+
+for(let i=0;i<35;i++){
+
+    let s=document.createElement("span");
+
+    s.innerHTML="❤";
+
+    s.style.left=Math.random()*100+"vw";
+
+    s.style.fontSize=(10+Math.random()*30)+"px";
+
+    s.style.animationDuration=(3+Math.random()*5)+"s";
+
+    bg.appendChild(s);
+}
+
+/* YES BUTTON */
+
+document.getElementById("yes").addEventListener("click", function () {
+
+    document.body.innerHTML = `
+
+    <div style="
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        flex-direction:column;
+        background:black;
+        color:red;
+        font-size:34px;
+        text-align:center;
+        font-family:sans-serif;
+    ">
+
+        ❤️ You will never regret about it ❤️
+
+    </div>
+
+    `;
+});
+
+/* NO BUTTON */
+
+document.getElementById("no").addEventListener("click", function () {
+
+    document.body.innerHTML = `
+
+    <div style="
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        flex-direction:column;
+        background:black;
+        color:white;
+        font-size:32px;
+        text-align:center;
+        font-family:sans-serif;
+    ">
+
+        😄 I would take it as YES ❤️
+
+    </div>
+
+    `;
+});
+
+</script>
+
+</body>
+</html>
